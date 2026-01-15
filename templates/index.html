@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF Page Counter</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Georgia", "Times New Roman", serif;
+        --bg: #f5efe6;
+        --panel: #fff8ee;
+        --ink: #2c251c;
+        --accent: #7c3d17;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, #fff8ef 0%, var(--bg) 65%);
+        color: var(--ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      main {
+        width: min(560px, 100%);
+        background: var(--panel);
+        border: 1px solid #e8dcc8;
+        box-shadow: 0 20px 40px rgba(65, 45, 20, 0.12);
+        padding: 2.5rem;
+        border-radius: 20px;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 2.2rem;
+        letter-spacing: 0.02em;
+      }
+      p {
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+      }
+      input[type="file"] {
+        padding: 0.75rem;
+        border: 1px solid #dbc8ad;
+        background: #fff;
+        border-radius: 12px;
+      }
+      button {
+        background: var(--accent);
+        color: #fff8ef;
+        border: none;
+        padding: 0.8rem 1.2rem;
+        font-size: 1rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .result {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 12px;
+        background: #f0e4d3;
+      }
+      .error {
+        background: #f5d6c9;
+        color: #7a2612;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PDF Page Counter</h1>
+      <p>Upload a PDF, DOC, or DOCX file and get an instant page count. Files are processed locally.</p>
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="pdf" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+        <button type="submit">Count Pages</button>
+      </form>
+
+      {% if error %}
+        <div class="result error">{{ error }}</div>
+      {% elif result is not none %}
+        <div class="result">This {{ file_label or "FILE" }} has <strong>{{ result }}</strong> pages.</div>
+      {% endif %}
+    </main>
+  </body>
+</html>
